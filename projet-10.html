@@ -132,29 +132,6 @@
                 </div>
             </div>
 
-            <section class="process-section" aria-labelledby="code">
-                <h2 class="section-title" id="code">Un extrait du code</h2>
-                <p class="process-aide">En plus de l'intégration des pages, j'ai programmé la page de réservation : le panier de billets se recalcule à chaque changement, avec la TPS et la TVQ.</p>
-                <figure class="code-extrait">
-                    <pre tabindex="0" aria-label="Extrait de code JavaScript"><code>const TAUX_TPS = 0.05;
-const TAUX_TVQ = 0.09975;
-
-function formaterPrix(montant) {
-  return montant.toLocaleString(&quot;fr-CA&quot;, {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  }) + &quot; $&quot;;
-}
-
-// Dans mettreAJourPanier() : les taxes et le total du panier
-const tps = sousTotal * TAUX_TPS;
-const tvq = sousTotal * TAUX_TVQ;
-const total = sousTotal + tps + tvq;
-document.getElementById(&quot;total&quot;).textContent = formaterPrix(total);</code></pre>
-                    <figcaption>Tiré de <code>scripts/reservation.js</code>.</figcaption>
-                </figure>
-            </section>
-
             <nav class="project-pagination" aria-label="Navigation entre projets">
                 <a href="./projet-3.html" class="pagination-link pagination-link--prev"><span class="nav-arrow nav-arrow--left" aria-hidden="true"></span><span>Projet précédent</span></a>
                 <a href="./projet-11.html" class="pagination-link pagination-link--next"><span>Projet suivant</span><span class="nav-arrow nav-arrow--right" aria-hidden="true"></span></a>
