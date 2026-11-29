@@ -55,7 +55,6 @@ jobs:
             **/.git*
             **/.git*/**
             .github/**
-            .claude/**
             outils/**
             **/node_modules/**
             README.md
