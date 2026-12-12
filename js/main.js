@@ -124,8 +124,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const getStore = (key) => { try { return sessionStorage.getItem(key); } catch (e) { return null; } };
   const setStore = (key, value) => { try { sessionStorage.setItem(key, value); } catch (e) {} };
 
-  if (document.querySelector(".hero-band")) setStore("portfolio-origine", "accueil");
-  if (document.querySelector(".realisations-grid")) setStore("portfolio-origine", "realisations");
+  const noterOrigine = () => {
+    if (document.querySelector(".hero-band")) setStore("portfolio-origine", "accueil");
+    if (document.querySelector(".realisations-grid")) setStore("portfolio-origine", "realisations");
+  };
+  noterOrigine();
+  // Une page rendue par le bouton Précédent ne relance pas ce script : on remet l'origine à jour.
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) noterOrigine();
+  });
 
   const backLinks = document.querySelectorAll('.back-link[href$="realisations.html"]');
   if (backLinks.length > 0) {
@@ -399,7 +406,7 @@ document.addEventListener("DOMContentLoaded", () => {
       video.className = "pellicule-apercu";
       video.muted = true;
       video.defaultMuted = true;
-      video.loop = true;
+      // Une seule lecture : l'aperçu s'arrête de lui-même et l'image du projet revient.
       video.playsInline = true;
       video.preload = "none";
       video.setAttribute("aria-hidden", "true");
@@ -464,6 +471,8 @@ document.addEventListener("DOMContentLoaded", () => {
       image = 0;
       if (!defilante()) return;
       calculerDepart();
+      // Sans « overflow: clip » (anciens Safari), le navigateur peut décaler le cadre de lui-même après un focus.
+      if (cadre.scrollLeft) cadre.scrollLeft = 0;
       const largeur = cadre.clientWidth;
       const x = Math.min(Math.max(window.scrollY - depart, 0), course);
       bande.style.transform = `translate3d(${(-x).toFixed(1)}px, 0, 0)`;
@@ -486,7 +495,20 @@ document.addEventListener("DOMContentLoaded", () => {
       choisir(-1);
     };
 
+    const sauter = (y) => {
+      try {
+        window.scrollTo({ top: y, behavior: "instant" });
+      } catch (e) {
+        window.scrollTo(0, y);
+      }
+    };
     const mesurer = () => {
+      // Fenêtre redimensionnée ou zoom pendant que la scène est fixée : on garde le même plan au centre.
+      let garde = -1;
+      if (defilante() && actif >= 0) {
+        calculerDepart();
+        if (window.scrollY >= depart && window.scrollY <= depart + course) garde = actif;
+      }
       if (!mouvementPermis.matches) {
         aPlat();
         return;
@@ -503,6 +525,10 @@ document.addEventListener("DOMContentLoaded", () => {
       centres = plans.map((plan) => plan.offsetLeft + plan.offsetWidth / 2);
       if (compteur) compteur.hidden = false;
       placer();
+      if (garde >= 0) {
+        const y = hauteurDuPlan(garde);
+        if (Math.abs(window.scrollY - y) > 2) sauter(y);
+      }
     };
     const hauteurDuPlan = (i) => {
       calculerDepart();
@@ -545,30 +571,39 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("resize", () => requestAnimationFrame(mesurer));
     if (mouvementPermis.addEventListener) mouvementPermis.addEventListener("change", mesurer);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(mesurer);
+    // Si on a déjà commencé à défiler pendant le chargement, on ne renvoie pas d'un coup au plan retenu.
+    let aBouge = false;
+    ["wheel", "touchstart", "keydown"].forEach((type) => window.addEventListener(type, () => {
+      aBouge = true;
+    }, { passive: true, once: true }));
     window.addEventListener("load", () => {
       mesurer();
       const memoire = Number(getStore("pellicule-plan"));
       setStore("pellicule-plan", "");
-      if (window.location.hash !== "#projets" || !defilante() || !(memoire > 0 && memoire < plans.length)) return;
-      try {
-        window.scrollTo({ top: hauteurDuPlan(memoire), behavior: "instant" });
-      } catch (e) {
-        window.scrollTo(0, hauteurDuPlan(memoire));
-      }
+      if (aBouge || window.location.hash !== "#projets" || !defilante() || !(memoire > 0 && memoire < plans.length)) return;
+      sauter(hauteurDuPlan(memoire));
+    });
+    // Retour par le bouton Précédent : la page revient telle quelle, sans « load ».
+    window.addEventListener("pageshow", (event) => {
+      if (!event.persisted) return;
+      setStore("pellicule-plan", "");
+      if (actif >= 0) lancer(plans[actif]);
     });
     mesurer();
   }
 
   // Le viseur : à la souris, le curseur devient le cadre d'une caméra. Il se pose autour de ce qu'on peut cliquer,
   // avec son nom en étiquette, et marque chaque clic d'un petit déclic. Au clavier, il suit le focus. Rien au doigt.
-  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  // Pas de viseur en contraste forcé ni en contraste renforcé : le curseur normal y reste plus lisible.
+  const pointeurFin = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const contraste = window.matchMedia("(forced-colors: active), (prefers-contrast: more)").matches;
+  if (pointeurFin && !contraste) {
     const calme = window.matchMedia("(prefers-reduced-motion: reduce)");
     const viseur = document.createElement("div");
     viseur.className = "viseur";
     viseur.setAttribute("aria-hidden", "true");
     viseur.innerHTML = '<div class="viseur-cadre"><i></i><i></i><i></i><i></i><span></span></div><b class="viseur-point"></b>';
     document.body.appendChild(viseur);
-    document.documentElement.classList.add("avec-viseur");
     const cadreViseur = viseur.querySelector(".viseur-cadre");
     const etiquette = viseur.querySelector(".viseur-cadre span");
     const point = viseur.querySelector(".viseur-point");
@@ -656,6 +691,8 @@ document.addEventListener("DOMContentLoaded", () => {
       cadreViseur.style.width = `${Math.max(10, F.w - 2 * s).toFixed(1)}px`;
       cadreViseur.style.height = `${Math.max(10, F.h - 2 * s).toFixed(1)}px`;
       viseur.classList.toggle("visible", montre);
+      // Le curseur normal ne disparaît que quand le viseur le remplace, sous la souris.
+      document.documentElement.classList.toggle("avec-viseur", souris);
       viseur.classList.toggle("dessous", F.y < 28);
       viseur.classList.toggle("aligne-droite", F.x + largeurEtiquette > window.innerWidth - 8);
       boucle = bouge || impact ? requestAnimationFrame(pas) : 0;
@@ -666,7 +703,7 @@ document.addEventListener("DOMContentLoaded", () => {
       boucle = requestAnimationFrame(pas);
     };
     const declencher = () => {
-      impact = 1;
+      impact = calme.matches ? 0 : 1;
       viseur.classList.add("prise");
       clearTimeout(declic);
       declic = setTimeout(() => viseur.classList.remove("prise"), 160);
@@ -674,7 +711,14 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     document.addEventListener("pointermove", (event) => {
-      if (event.pointerType !== "mouse") return;
+      // Stylet ou doigt : pas de viseur, le curseur normal revient.
+      if (event.pointerType !== "mouse") {
+        if (souris) {
+          souris = false;
+          demarrer();
+        }
+        return;
+      }
       mx = event.clientX;
       my = event.clientY;
       point.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
@@ -710,7 +754,10 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!etait) Object.assign(F, but());
       demarrer();
     });
-    document.addEventListener("focusout", () => {
+    document.addEventListener("focusout", (event) => {
+      // Le focus passe à un autre lien au clavier : on laisse le viseur glisser jusqu'à lui.
+      const suivant = event.relatedTarget;
+      if (suivant && suivant.closest && suivant.closest(VISABLE)) return;
       clavier = false;
       aRevoir = true;
       demarrer();
@@ -723,6 +770,13 @@ document.addEventListener("DOMContentLoaded", () => {
     // Clic dans une vidéo YouTube ou passage à une autre fenêtre : le viseur s'efface.
     window.addEventListener("blur", () => {
       souris = false;
+      demarrer();
+    });
+    // Retour par le bouton Précédent : la souris n'est peut-être plus sur la page.
+    window.addEventListener("pageshow", (event) => {
+      if (!event.persisted) return;
+      souris = false;
+      clavier = false;
       demarrer();
     });
   }

@@ -2133,7 +2133,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, summary:focus-v
 }
 .pellicule.is-defilante .pellicule-bande { will-change: transform;
 }
-.pellicule.is-defilante .pellicule-plan { transform: scale(calc(1 - var(--recul, 0) * 0.24)); opacity: calc(1 - var(--recul, 0));
+.pellicule.is-defilante .pellicule-plan { transform: scale(calc(1 - var(--recul, 0) * 0.24)); opacity: calc(1 - var(--recul, 0) * 0.6);
 }
 .pellicule.is-defilante .pellicule-plan .media-frame > img, .pellicule.is-defilante .card-slideshow { transition: transform 0.8s ease;
 }
@@ -2191,4 +2191,9 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, summary:focus-v
 }
 @media print {
   .pellicule-apercu, .pellicule-badge, .pellicule-progres, .viseur { display: none; }
+  .pellicule, .pellicule-scene { height: auto !important; }
+  .pellicule-scene { position: static !important; overflow: visible !important; }
+  .pellicule-cadre { overflow: visible !important; }
+  .pellicule-bande { transform: none !important; width: auto !important; flex-wrap: wrap !important; }
+  .pellicule-plan { transform: none !important; opacity: 1 !important; }
 }
