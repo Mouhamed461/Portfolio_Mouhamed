@@ -71,93 +71,125 @@
                         <button type="button" class="hero-pause" id="hero-plein-ecran">Plein écran</button>
                     </div>
                 </div>
-                <figcaption>Bande démo, 30 secondes. <a href="./realisations.html" class="text-link">Voir les projets en entier</a></figcaption>
+                <div class="demo-timeline" role="group" aria-label="Timeline de la bande démo : choisissez un extrait pour y aller">
+                    <div class="demo-regle" aria-hidden="true">
+                        <span style="--i: 0">00:00</span><span style="--i: 1">00:05</span><span style="--i: 2">00:10</span><span style="--i: 3">00:15</span><span style="--i: 4">00:20</span><span style="--i: 5">00:25</span><span style="--i: 6">00:30</span>
+                    </div>
+                    <div class="demo-piste">
+                        <button type="button" class="demo-clip" data-categories="video" data-titre="Le Joola" data-lien="./projet-1.html" data-debut="0" data-duree="3" style="--debut: 0; --duree: 3" aria-label="Le Joola, de 0 à 3 secondes"></button>
+                        <button type="button" class="demo-clip" data-categories="video" data-titre="Teaser Jack Carter" data-lien="./projet-12.html" data-debut="3" data-duree="2" style="--debut: 3; --duree: 2" aria-label="Teaser Jack Carter, de 3 à 5 secondes"></button>
+                        <button type="button" class="demo-clip" data-categories="motion-design" data-titre="La mauvaise journée" data-lien="./projet-13.html" data-debut="5" data-duree="2.5" style="--debut: 5; --duree: 2.5" aria-label="La mauvaise journée, de 5 à 7,5 secondes"></button>
+                        <button type="button" class="demo-clip" data-categories="video" data-titre="Le Joola" data-lien="./projet-1.html" data-debut="7.5" data-duree="2.5" style="--debut: 7.5; --duree: 2.5" aria-label="Le Joola, de 7,5 à 10 secondes"></button>
+                        <button type="button" class="demo-clip" data-categories="video" data-titre="Teaser Jack Carter" data-lien="./projet-12.html" data-debut="10" data-duree="2" style="--debut: 10; --duree: 2" aria-label="Teaser Jack Carter, de 10 à 12 secondes"></button>
+                        <button type="button" class="demo-clip" data-categories="motion-design" data-titre="Narmer et Ménès" data-lien="./projet-5.html" data-debut="12" data-duree="2.5" style="--debut: 12; --duree: 2.5" aria-label="Narmer et Ménès, de 12 à 14,5 secondes"></button>
+                        <button type="button" class="demo-clip" data-categories="video" data-titre="Le Joola" data-lien="./projet-1.html" data-debut="14.5" data-duree="2.5" style="--debut: 14.5; --duree: 2.5" aria-label="Le Joola, de 14,5 à 17 secondes"></button>
+                        <button type="button" class="demo-clip" data-categories="video" data-titre="Teaser Jack Carter" data-lien="./projet-12.html" data-debut="17" data-duree="2.5" style="--debut: 17; --duree: 2.5" aria-label="Teaser Jack Carter, de 17 à 19,5 secondes"></button>
+                        <button type="button" class="demo-clip" data-categories="motion-design" data-titre="La mauvaise journée" data-lien="./projet-13.html" data-debut="19.5" data-duree="2.5" style="--debut: 19.5; --duree: 2.5" aria-label="La mauvaise journée, de 19,5 à 22 secondes"></button>
+                        <button type="button" class="demo-clip" data-categories="motion-design" data-titre="Bateau" data-lien="./projet-4.html" data-debut="22" data-duree="3" style="--debut: 22; --duree: 3" aria-label="Bateau, de 22 à 25 secondes"></button>
+                        <button type="button" class="demo-clip" data-categories="video" data-titre="Teaser Jack Carter" data-lien="./projet-12.html" data-debut="25" data-duree="2" style="--debut: 25; --duree: 2" aria-label="Teaser Jack Carter, de 25 à 27 secondes"></button>
+                        <button type="button" class="demo-clip" data-categories="video" data-titre="Le Joola" data-lien="./projet-1.html" data-debut="27" data-duree="3" style="--debut: 27; --duree: 3" aria-label="Le Joola, de 27 à 30 secondes"></button>
+                    </div>
+                    <div class="demo-tete" aria-hidden="true"></div>
+                </div>
+                <figcaption>Bande démo, 30 secondes. Extrait : <a href="./projet-1.html" class="text-link demo-lien">Le Joola</a></figcaption>
             </figure>
         </section>
         </div>
 
-        <section id="projets" class="section container">
-            <div class="section-head reveal">
-                <h2 class="section-title">Projets choisis</h2>
-                <a href="./realisations.html" class="text-link">Tout voir</a>
-            </div>
-            <div class="feature-gallery">
-                <article class="feature-card reveal">
-                    <a href="./projet-1.html" class="feature-card-link">
-                        <div class="media-frame">
-                            <img src="./assets/images/le-joola/thumbnail.jpg" alt="Image tirée du documentaire Le Joola, avec le bilan officiel du naufrage" loading="lazy" decoding="async">
-                        </div>
-                        <div class="feature-card-info">
-                            <p class="feature-card-meta">Vidéo · Documentaire · Solo · 2 min</p>
-                            <h3 class="feature-card-title">Le Joola</h3>
-                            <p class="feature-card-desc">Court métrage documentaire sur le naufrage du Joola, l'une des plus grandes tragédies maritimes de l'histoire du Sénégal.</p>
-                        </div>
-                    </a>
-                </article>
-                <article class="feature-card reveal">
-                    <a href="./projet-12.html" class="feature-card-link">
-                        <div class="media-frame">
-                            <img src="./assets/images/teaser-jack-carter-poster.jpg" alt="Image du teaser Jack Carter" loading="lazy" decoding="async">
-                        </div>
-                        <div class="feature-card-info">
-                            <p class="feature-card-meta">Vidéo · Équipe de 3 · 58 s</p>
-                            <h3 class="feature-card-title">Teaser Jack Carter</h3>
-                            <p class="feature-card-desc">Teaser d&#39;une minute : la mission, les choix du joueur et leurs conséquences.</p>
-                        </div>
-                    </a>
-                </article>
-                <article class="feature-card reveal">
-                    <a href="./projet-3.html" class="feature-card-link">
-                        <div class="media-frame">
-                            <div class="card-slideshow" aria-hidden="true">
-                                <img src="./assets/images/chocs-marees/splash.jpg" alt="Écran de démarrage de l'application Chocs &amp; Marées" loading="lazy" decoding="async">
-                                <img src="./assets/images/chocs-marees/accueil.jpg" alt="Écran d'accueil de Chocs &amp; Marées : programme du jour" loading="lazy" decoding="async">
-                                <img src="./assets/images/chocs-marees/confirmation-billet.jpg" alt="Confirmation de billet avec code QR" loading="lazy" decoding="async">
-                            </div>
-                        </div>
-                        <div class="feature-card-info">
-                            <p class="feature-card-meta">UX/UI · Application mobile</p>
-                            <h3 class="feature-card-title">Chocs &amp; Marées</h3>
-                            <p class="feature-card-desc">Application mobile complète pour un festival de films documentaires en Gaspésie.</p>
-                        </div>
-                    </a>
-                </article>
-                <article class="feature-card reveal">
-                    <a href="./projet-10.html" class="feature-card-link">
-                        <div class="media-frame">
-                            <img src="./assets/images/musee-modelisme/accueil.jpg" alt="Page d'accueil du site du Musée du Modélisme Ferroviaire" loading="lazy" decoding="async">
-                        </div>
-                        <div class="feature-card-info">
-                            <p class="feature-card-meta">Web · Équipe de 3</p>
-                            <h3 class="feature-card-title">Musée du Modélisme Ferroviaire</h3>
-                            <p class="feature-card-desc">Site web d'un musée : projet de groupe où j'ai assuré l'intégration web.</p>
-                        </div>
-                    </a>
-                </article>
-                <article class="feature-card reveal">
-                    <a href="./projet-11.html" class="feature-card-link">
-                        <div class="media-frame">
-                            <img src="./assets/images/pineapple/route.jpg" alt="Illustration du voyage de Pineapple : un camion de livraison sur la route" loading="lazy" decoding="async">
-                        </div>
-                        <div class="feature-card-info">
-                            <p class="feature-card-meta">Web · Équipe de 4 · 24 h</p>
-                            <h3 class="feature-card-title">Pineapple</h3>
-                            <p class="feature-card-desc">Boutique fictive de téléphones dont la page de suivi remonte le voyage du produit jusqu&#39;aux mines : site de 24 heures (Webjam), en équipe.</p>
-                        </div>
-                    </a>
-                </article>
-                <article class="feature-card reveal">
-                    <a href="./projet-13.html" class="feature-card-link">
-                        <div class="media-frame">
-                            <img src="./assets/images/mauvaise-journee/thumbnail.jpg" alt="Personnage dessiné au trait, en chemise rouille, à son bureau" loading="lazy" decoding="async">
-                        </div>
-                        <div class="feature-card-info">
-                            <p class="feature-card-meta">Motion design · Rotoscopie · 30 s</p>
-                            <h3 class="feature-card-title">La mauvaise journée</h3>
-                            <p class="feature-card-desc">Animation 2D en rotoscopie : 30 secondes redessinées image par image dans Photoshop.</p>
-                        </div>
-                    </a>
-                </article>
+        <section id="projets" class="section pellicule">
+            <div class="pellicule-scene">
+                <div class="section-head container reveal">
+                    <h2 class="section-title">Projets choisis</h2>
+                    <p class="pellicule-compteur" aria-hidden="true" hidden>Plan <span class="pellicule-numero">01</span> / <span class="pellicule-total">07</span></p>
+                    <a href="./realisations.html" class="text-link">Tout voir</a>
+                </div>
+                <div class="pellicule-cadre">
+                    <div class="pellicule-bande">
+                        <article class="feature-card pellicule-plan" data-categories="video" data-apercu="./assets/videos/apercus/le-joola.mp4">
+                            <a href="./projet-1.html" class="feature-card-link">
+                                <div class="media-frame">
+                                    <img src="./assets/images/le-joola/thumbnail.jpg" alt="Image tirée du documentaire Le Joola, avec le bilan officiel du naufrage" loading="lazy" decoding="async">
+                                </div>
+                                <div class="feature-card-info">
+                                    <p class="feature-card-meta">Vidéo · Documentaire · Solo · 2 min</p>
+                                    <h3 class="feature-card-title">Le Joola</h3>
+                                    <p class="feature-card-desc">Court métrage documentaire sur le naufrage du Joola, l'une des plus grandes tragédies maritimes de l'histoire du Sénégal.</p>
+                                </div>
+                            </a>
+                        </article>
+                        <article class="feature-card pellicule-plan" data-categories="video" data-apercu="./assets/videos/apercus/teaser-jack-carter.mp4">
+                            <a href="./projet-12.html" class="feature-card-link">
+                                <div class="media-frame">
+                                    <img src="./assets/images/teaser-jack-carter-poster.jpg" alt="Image du teaser Jack Carter" loading="lazy" decoding="async">
+                                </div>
+                                <div class="feature-card-info">
+                                    <p class="feature-card-meta">Vidéo · Équipe de 3 · 58 s</p>
+                                    <h3 class="feature-card-title">Teaser Jack Carter</h3>
+                                    <p class="feature-card-desc">Teaser d&#39;une minute : la mission, les choix du joueur et leurs conséquences.</p>
+                                </div>
+                            </a>
+                        </article>
+                        <article class="feature-card pellicule-plan" data-categories="ux-ui">
+                            <a href="./projet-3.html" class="feature-card-link">
+                                <div class="media-frame">
+                                    <div class="card-slideshow" aria-hidden="true">
+                                        <img src="./assets/images/chocs-marees/splash.jpg" alt="Écran de démarrage de l'application Chocs &amp; Marées" loading="lazy" decoding="async">
+                                        <img src="./assets/images/chocs-marees/accueil.jpg" alt="Écran d'accueil de Chocs &amp; Marées : programme du jour" loading="lazy" decoding="async">
+                                        <img src="./assets/images/chocs-marees/confirmation-billet.jpg" alt="Confirmation de billet avec code QR" loading="lazy" decoding="async">
+                                    </div>
+                                </div>
+                                <div class="feature-card-info">
+                                    <p class="feature-card-meta">UX/UI · Application mobile</p>
+                                    <h3 class="feature-card-title">Chocs &amp; Marées</h3>
+                                    <p class="feature-card-desc">Application mobile complète pour un festival de films documentaires en Gaspésie.</p>
+                                </div>
+                            </a>
+                        </article>
+                        <article class="feature-card pellicule-plan" data-categories="web">
+                            <a href="./projet-10.html" class="feature-card-link">
+                                <div class="media-frame">
+                                    <img src="./assets/images/musee-modelisme/accueil.jpg" alt="Page d'accueil du site du Musée du Modélisme Ferroviaire" loading="lazy" decoding="async">
+                                </div>
+                                <div class="feature-card-info">
+                                    <p class="feature-card-meta">Web · Équipe de 3</p>
+                                    <h3 class="feature-card-title">Musée du Modélisme Ferroviaire</h3>
+                                    <p class="feature-card-desc">Site web d'un musée : projet de groupe où j'ai assuré l'intégration web.</p>
+                                </div>
+                            </a>
+                        </article>
+                        <article class="feature-card pellicule-plan" data-categories="web">
+                            <a href="./projet-11.html" class="feature-card-link">
+                                <div class="media-frame">
+                                    <img src="./assets/images/pineapple/route.jpg" alt="Illustration du voyage de Pineapple : un camion de livraison sur la route" loading="lazy" decoding="async">
+                                </div>
+                                <div class="feature-card-info">
+                                    <p class="feature-card-meta">Web · Équipe de 4 · 24 h</p>
+                                    <h3 class="feature-card-title">Pineapple</h3>
+                                    <p class="feature-card-desc">Boutique fictive de téléphones dont la page de suivi remonte le voyage du produit jusqu&#39;aux mines : site de 24 heures (Webjam), en équipe.</p>
+                                </div>
+                            </a>
+                        </article>
+                        <article class="feature-card pellicule-plan" data-categories="motion-design" data-apercu="./assets/videos/apercus/mauvaise-journee.mp4">
+                            <a href="./projet-13.html" class="feature-card-link">
+                                <div class="media-frame">
+                                    <img src="./assets/images/mauvaise-journee/thumbnail.jpg" alt="Personnage dessiné au trait, en chemise rouille, à son bureau" loading="lazy" decoding="async">
+                                </div>
+                                <div class="feature-card-info">
+                                    <p class="feature-card-meta">Motion design · Rotoscopie · 30 s</p>
+                                    <h3 class="feature-card-title">La mauvaise journée</h3>
+                                    <p class="feature-card-desc">Animation 2D en rotoscopie : 30 secondes redessinées image par image dans Photoshop.</p>
+                                </div>
+                            </a>
+                        </article>
+                        <a href="./realisations.html" class="pellicule-plan pellicule-fin">
+                            <span class="media-frame"><span class="nav-arrow" aria-hidden="true"></span></span>
+                            <span class="feature-card-info">
+                                <span class="feature-card-meta">Réalisations</span>
+                                <span class="feature-card-title">Toutes les réalisations</span>
+                            </span>
+                        </a>
+                    </div>
+                </div>
             </div>
         </section>
 

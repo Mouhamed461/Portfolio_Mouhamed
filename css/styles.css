@@ -624,7 +624,8 @@ p {
 }
 
 .media-frame img,
-.media-frame iframe {
+.media-frame iframe,
+.media-frame video {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -1944,3 +1945,250 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, summary:focus-v
 
 .project-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
 
+
+/* ===== Projets Avec Amour et Xool (décembre 2026) ===== */
+/* Couleurs du dérushage d'Avec Amour : vert = dans le montage, orange = réserve */
+:root { --color-tri-garde: #2e8540; --color-tri-reserve: #e8892b;
+}
+/* Vidéo verticale 9:16, centrée comme le cadre --portrait */
+.project-hero-media--vertical { aspect-ratio: 9 / 16; width: auto; max-width: 20rem; margin-inline: auto;
+}
+.tri { margin-top: 2rem;
+}
+.tri-barre { height: 1rem; border-radius: 0.25rem; overflow: hidden; background: var(--color-tri-reserve);
+}
+.tri-barre span { display: block; height: 100%; width: var(--part); min-width: 0.25rem; background: var(--color-tri-garde);
+}
+.tri-legende { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 0.75rem; font-size: 0.875rem; color: var(--color-text-body);
+}
+.tri-legende li::before { content: ""; display: inline-block; width: 0.75rem; height: 0.75rem; margin-right: 0.5rem; border-radius: 0.125rem; vertical-align: -0.05em; background: var(--c);
+}
+/* L'IA dans ce projet : sur toute la largeur de la grille, fond doux */
+.meta-ia { grid-column: 1 / -1; padding: 1.25rem 1.5rem; background: var(--color-surface); border-radius: 0.25rem;
+}
+/* Le chemin parcouru (Xool) : des repères datés, comme des marqueurs sur une timeline */
+.parcours { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 1.5rem;
+}
+.parcours li { position: relative; padding-left: 1.75rem;
+}
+.parcours li::before { content: ""; position: absolute; left: 0.3125rem; top: 0.75rem; bottom: -1.5rem; width: 2px; background: var(--color-border);
+}
+.parcours li:last-child::before { display: none;
+}
+.parcours li::after { content: ""; position: absolute; left: 0; top: 0.25rem; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--color-accent);
+}
+.parcours .parcours-suite::after { background: var(--color-bg); box-shadow: inset 0 0 0 2px var(--color-accent);
+}
+.parcours time, .parcours-date { display: block; font-size: 0.8125rem; font-weight: 600; color: var(--color-accent); font-variant-numeric: tabular-nums;
+}
+.parcours p { margin: 0.375rem 0 0; color: var(--color-text-body); line-height: 1.55;
+}
+.parcours strong { color: var(--color-text); font-weight: 600;
+}
+@media (min-width: 960px) {
+  .parcours { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1.25rem; }
+  .parcours li { padding: 1.5rem 0 0; }
+  .parcours li::before { left: 0.75rem; right: -1.25rem; top: 0.3125rem; bottom: auto; width: auto; height: 2px; }
+  .parcours p { font-size: 0.9375rem; }
+}
+
+/* ===== Repères de montage (décembre 2026) : des éléments tirés du montage pour donner du caractère ===== */
+
+/* Couleur de clip par catégorie, comme dans un logiciel de montage */
+:root { --clip-video: #e3793b; --clip-motion: #9b7be0; --clip-web: #5ea94a; --clip-ux: #2aa8a2;
+}
+[data-categories~="video"] { --clip: var(--clip-video);
+}
+[data-categories~="motion-design"] { --clip: var(--clip-motion);
+}
+[data-categories~="web"] { --clip: var(--clip-web);
+}
+[data-categories~="ux-ui"] { --clip: var(--clip-ux);
+}
+.feature-card-meta::before { content: ""; display: inline-block; width: 0.625rem; height: 0.625rem; margin-right: 0.5rem; border-radius: 0.125rem; vertical-align: -0.0625rem; background: var(--clip, var(--color-border));
+}
+.category-tab[data-filter="video"] { --clip: var(--clip-video);
+}
+.category-tab[data-filter="motion-design"] { --clip: var(--clip-motion);
+}
+.category-tab[data-filter="ux-ui"] { --clip: var(--clip-ux);
+}
+.category-tab[data-filter="web"] { --clip: var(--clip-web);
+}
+.category-tab:not([data-filter="all"])::before { content: ""; display: inline-block; width: 0.5rem; height: 0.5rem; margin-right: 0.5rem; border-radius: 0.125rem; vertical-align: 0.0625rem; background: var(--clip);
+}
+
+/* Accueil : la timeline de la bande démo, avec sa règle, ses extraits et la tête de lecture */
+.demo-timeline { position: relative; margin-top: 0.875rem; padding-top: 1.25rem; --t: 0;
+}
+.demo-regle { position: absolute; top: 0; left: 0; right: 0; height: 1.25rem; font-size: 0.625rem; line-height: 1; font-variant-numeric: tabular-nums; color: #8d8a80; background-image: repeating-linear-gradient(90deg, rgba(246, 244, 239, 0.25) 0 1px, transparent 1px calc(100% / 30)), repeating-linear-gradient(90deg, rgba(246, 244, 239, 0.55) 0 1px, transparent 1px calc(100% / 6)); background-size: 100% 0.25rem, 100% 0.5rem; background-position: left bottom; background-repeat: no-repeat;
+}
+.demo-regle span { position: absolute; top: 0; left: calc(var(--i) / 6 * 100%); transform: translateX(-50%);
+}
+.demo-regle span:first-child { transform: none;
+}
+.demo-regle span:last-child { transform: translateX(-100%);
+}
+.demo-piste { position: relative; height: 1.75rem; margin-top: 0.25rem; background: #1d1d21; border-radius: 0.125rem;
+}
+.demo-clip { position: absolute; top: 0; bottom: 0; left: calc(var(--debut) / 30 * 100%); width: calc(var(--duree) / 30 * 100% - 2px); margin-left: 1px; padding: 0; border: 0; border-radius: 0.125rem; background: var(--clip); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35); opacity: 0.7; cursor: pointer; transition: opacity 0.2s ease;
+}
+.demo-clip:hover, .demo-clip.is-actif { opacity: 1;
+}
+.demo-clip:focus-visible { outline: 3px solid #ff8a5c; outline-offset: 2px;
+}
+.demo-tete { position: absolute; top: 0; bottom: -0.25rem; left: calc(var(--t) / 30 * 100%); width: 2px; margin-left: -1px; background: #ff8a5c; pointer-events: none;
+}
+.demo-tete::before { content: ""; position: absolute; top: 0; left: 50%; width: 0.625rem; height: 0.5rem; transform: translateX(-50%); background: #ff8a5c; clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.hero-media .demo-timeline + figcaption { margin-top: 0.75rem;
+}
+
+/* Me contacter : une forme d'onde posée sur le trait, comme une piste son.
+   Le rognage servait au filigrane .section-watermark, qu'aucune page n'utilise : on laisse l'onde dépasser du trait. */
+.section-contact { position: relative; overflow: visible;
+}
+.section-contact::before { content: ""; position: absolute; top: -1rem; left: 50%; width: min(48rem, calc(100% - 2.5rem)); height: 2rem; transform: translateX(-50%); background: var(--color-accent); -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='240'%20height='32'%20viewBox='0%200%20240%2032'%3E%3Crect%20x='1'%20y='12.0'%20width='2'%20height='8'%20rx='1'/%3E%3Crect%20x='5'%20y='9.0'%20width='2'%20height='14'%20rx='1'/%3E%3Crect%20x='9'%20y='8.0'%20width='2'%20height='16'%20rx='1'/%3E%3Crect%20x='13'%20y='4.5'%20width='2'%20height='23'%20rx='1'/%3E%3Crect%20x='17'%20y='2.5'%20width='2'%20height='27'%20rx='1'/%3E%3Crect%20x='21'%20y='6.5'%20width='2'%20height='19'%20rx='1'/%3E%3Crect%20x='25'%20y='8.0'%20width='2'%20height='16'%20rx='1'/%3E%3Crect%20x='29'%20y='8.0'%20width='2'%20height='16'%20rx='1'/%3E%3Crect%20x='33'%20y='11.0'%20width='2'%20height='10'%20rx='1'/%3E%3Crect%20x='37'%20y='11.5'%20width='2'%20height='9'%20rx='1'/%3E%3Crect%20x='41'%20y='10.0'%20width='2'%20height='12'%20rx='1'/%3E%3Crect%20x='45'%20y='9.0'%20width='2'%20height='14'%20rx='1'/%3E%3Crect%20x='49'%20y='10.5'%20width='2'%20height='11'%20rx='1'/%3E%3Crect%20x='53'%20y='11.5'%20width='2'%20height='9'%20rx='1'/%3E%3Crect%20x='57'%20y='12.0'%20width='2'%20height='8'%20rx='1'/%3E%3Crect%20x='61'%20y='12.0'%20width='2'%20height='8'%20rx='1'/%3E%3Crect%20x='65'%20y='12.0'%20width='2'%20height='8'%20rx='1'/%3E%3Crect%20x='69'%20y='12.0'%20width='2'%20height='8'%20rx='1'/%3E%3Crect%20x='73'%20y='10.5'%20width='2'%20height='11'%20rx='1'/%3E%3Crect%20x='77'%20y='10.0'%20width='2'%20height='12'%20rx='1'/%3E%3Crect%20x='81'%20y='8.5'%20width='2'%20height='15'%20rx='1'/%3E%3Crect%20x='85'%20y='5.0'%20width='2'%20height='22'%20rx='1'/%3E%3Crect%20x='89'%20y='5.5'%20width='2'%20height='21'%20rx='1'/%3E%3Crect%20x='93'%20y='8.0'%20width='2'%20height='16'%20rx='1'/%3E%3Crect%20x='97'%20y='8.0'%20width='2'%20height='16'%20rx='1'/%3E%3Crect%20x='101'%20y='10.5'%20width='2'%20height='11'%20rx='1'/%3E%3Crect%20x='105'%20y='11.0'%20width='2'%20height='10'%20rx='1'/%3E%3Crect%20x='109'%20y='8.5'%20width='2'%20height='15'%20rx='1'/%3E%3Crect%20x='113'%20y='3.5'%20width='2'%20height='25'%20rx='1'/%3E%3Crect%20x='117'%20y='3.5'%20width='2'%20height='25'%20rx='1'/%3E%3Crect%20x='121'%20y='6.0'%20width='2'%20height='20'%20rx='1'/%3E%3Crect%20x='125'%20y='4.0'%20width='2'%20height='24'%20rx='1'/%3E%3Crect%20x='129'%20y='5.5'%20width='2'%20height='21'%20rx='1'/%3E%3Crect%20x='133'%20y='10.0'%20width='2'%20height='12'%20rx='1'/%3E%3Crect%20x='137'%20y='12.0'%20width='2'%20height='8'%20rx='1'/%3E%3Crect%20x='141'%20y='9.0'%20width='2'%20height='14'%20rx='1'/%3E%3Crect%20x='145'%20y='8.0'%20width='2'%20height='16'%20rx='1'/%3E%3Crect%20x='149'%20y='9.0'%20width='2'%20height='14'%20rx='1'/%3E%3Crect%20x='153'%20y='7.5'%20width='2'%20height='17'%20rx='1'/%3E%3Crect%20x='157'%20y='8.0'%20width='2'%20height='16'%20rx='1'/%3E%3Crect%20x='161'%20y='10.5'%20width='2'%20height='11'%20rx='1'/%3E%3Crect%20x='165'%20y='11.5'%20width='2'%20height='9'%20rx='1'/%3E%3Crect%20x='169'%20y='12.0'%20width='2'%20height='8'%20rx='1'/%3E%3Crect%20x='173'%20y='12.0'%20width='2'%20height='8'%20rx='1'/%3E%3Crect%20x='177'%20y='12.0'%20width='2'%20height='8'%20rx='1'/%3E%3Crect%20x='181'%20y='10.5'%20width='2'%20height='11'%20rx='1'/%3E%3Crect%20x='185'%20y='8.5'%20width='2'%20height='15'%20rx='1'/%3E%3Crect%20x='189'%20y='9.0'%20width='2'%20height='14'%20rx='1'/%3E%3Crect%20x='193'%20y='8.5'%20width='2'%20height='15'%20rx='1'/%3E%3Crect%20x='197'%20y='7.5'%20width='2'%20height='17'%20rx='1'/%3E%3Crect%20x='201'%20y='10.0'%20width='2'%20height='12'%20rx='1'/%3E%3Crect%20x='205'%20y='12.0'%20width='2'%20height='8'%20rx='1'/%3E%3Crect%20x='209'%20y='9.0'%20width='2'%20height='14'%20rx='1'/%3E%3Crect%20x='213'%20y='5.5'%20width='2'%20height='21'%20rx='1'/%3E%3Crect%20x='217'%20y='6.5'%20width='2'%20height='19'%20rx='1'/%3E%3Crect%20x='221'%20y='5.0'%20width='2'%20height='22'%20rx='1'/%3E%3Crect%20x='225'%20y='1.5'%20width='2'%20height='29'%20rx='1'/%3E%3Crect%20x='229'%20y='5.5'%20width='2'%20height='21'%20rx='1'/%3E%3Crect%20x='233'%20y='9.0'%20width='2'%20height='14'%20rx='1'/%3E%3Crect%20x='237'%20y='10.5'%20width='2'%20height='11'%20rx='1'/%3E%3C/svg%3E") center / auto 100% repeat-x; mask: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='240'%20height='32'%20viewBox='0%200%20240%2032'%3E%3Crect%20x='1'%20y='12.0'%20width='2'%20height='8'%20rx='1'/%3E%3Crect%20x='5'%20y='9.0'%20width='2'%20height='14'%20rx='1'/%3E%3Crect%20x='9'%20y='8.0'%20width='2'%20height='16'%20rx='1'/%3E%3Crect%20x='13'%20y='4.5'%20width='2'%20height='23'%20rx='1'/%3E%3Crect%20x='17'%20y='2.5'%20width='2'%20height='27'%20rx='1'/%3E%3Crect%20x='21'%20y='6.5'%20width='2'%20height='19'%20rx='1'/%3E%3Crect%20x='25'%20y='8.0'%20width='2'%20height='16'%20rx='1'/%3E%3Crect%20x='29'%20y='8.0'%20width='2'%20height='16'%20rx='1'/%3E%3Crect%20x='33'%20y='11.0'%20width='2'%20height='10'%20rx='1'/%3E%3Crect%20x='37'%20y='11.5'%20width='2'%20height='9'%20rx='1'/%3E%3Crect%20x='41'%20y='10.0'%20width='2'%20height='12'%20rx='1'/%3E%3Crect%20x='45'%20y='9.0'%20width='2'%20height='14'%20rx='1'/%3E%3Crect%20x='49'%20y='10.5'%20width='2'%20height='11'%20rx='1'/%3E%3Crect%20x='53'%20y='11.5'%20width='2'%20height='9'%20rx='1'/%3E%3Crect%20x='57'%20y='12.0'%20width='2'%20height='8'%20rx='1'/%3E%3Crect%20x='61'%20y='12.0'%20width='2'%20height='8'%20rx='1'/%3E%3Crect%20x='65'%20y='12.0'%20width='2'%20height='8'%20rx='1'/%3E%3Crect%20x='69'%20y='12.0'%20width='2'%20height='8'%20rx='1'/%3E%3Crect%20x='73'%20y='10.5'%20width='2'%20height='11'%20rx='1'/%3E%3Crect%20x='77'%20y='10.0'%20width='2'%20height='12'%20rx='1'/%3E%3Crect%20x='81'%20y='8.5'%20width='2'%20height='15'%20rx='1'/%3E%3Crect%20x='85'%20y='5.0'%20width='2'%20height='22'%20rx='1'/%3E%3Crect%20x='89'%20y='5.5'%20width='2'%20height='21'%20rx='1'/%3E%3Crect%20x='93'%20y='8.0'%20width='2'%20height='16'%20rx='1'/%3E%3Crect%20x='97'%20y='8.0'%20width='2'%20height='16'%20rx='1'/%3E%3Crect%20x='101'%20y='10.5'%20width='2'%20height='11'%20rx='1'/%3E%3Crect%20x='105'%20y='11.0'%20width='2'%20height='10'%20rx='1'/%3E%3Crect%20x='109'%20y='8.5'%20width='2'%20height='15'%20rx='1'/%3E%3Crect%20x='113'%20y='3.5'%20width='2'%20height='25'%20rx='1'/%3E%3Crect%20x='117'%20y='3.5'%20width='2'%20height='25'%20rx='1'/%3E%3Crect%20x='121'%20y='6.0'%20width='2'%20height='20'%20rx='1'/%3E%3Crect%20x='125'%20y='4.0'%20width='2'%20height='24'%20rx='1'/%3E%3Crect%20x='129'%20y='5.5'%20width='2'%20height='21'%20rx='1'/%3E%3Crect%20x='133'%20y='10.0'%20width='2'%20height='12'%20rx='1'/%3E%3Crect%20x='137'%20y='12.0'%20width='2'%20height='8'%20rx='1'/%3E%3Crect%20x='141'%20y='9.0'%20width='2'%20height='14'%20rx='1'/%3E%3Crect%20x='145'%20y='8.0'%20width='2'%20height='16'%20rx='1'/%3E%3Crect%20x='149'%20y='9.0'%20width='2'%20height='14'%20rx='1'/%3E%3Crect%20x='153'%20y='7.5'%20width='2'%20height='17'%20rx='1'/%3E%3Crect%20x='157'%20y='8.0'%20width='2'%20height='16'%20rx='1'/%3E%3Crect%20x='161'%20y='10.5'%20width='2'%20height='11'%20rx='1'/%3E%3Crect%20x='165'%20y='11.5'%20width='2'%20height='9'%20rx='1'/%3E%3Crect%20x='169'%20y='12.0'%20width='2'%20height='8'%20rx='1'/%3E%3Crect%20x='173'%20y='12.0'%20width='2'%20height='8'%20rx='1'/%3E%3Crect%20x='177'%20y='12.0'%20width='2'%20height='8'%20rx='1'/%3E%3Crect%20x='181'%20y='10.5'%20width='2'%20height='11'%20rx='1'/%3E%3Crect%20x='185'%20y='8.5'%20width='2'%20height='15'%20rx='1'/%3E%3Crect%20x='189'%20y='9.0'%20width='2'%20height='14'%20rx='1'/%3E%3Crect%20x='193'%20y='8.5'%20width='2'%20height='15'%20rx='1'/%3E%3Crect%20x='197'%20y='7.5'%20width='2'%20height='17'%20rx='1'/%3E%3Crect%20x='201'%20y='10.0'%20width='2'%20height='12'%20rx='1'/%3E%3Crect%20x='205'%20y='12.0'%20width='2'%20height='8'%20rx='1'/%3E%3Crect%20x='209'%20y='9.0'%20width='2'%20height='14'%20rx='1'/%3E%3Crect%20x='213'%20y='5.5'%20width='2'%20height='21'%20rx='1'/%3E%3Crect%20x='217'%20y='6.5'%20width='2'%20height='19'%20rx='1'/%3E%3Crect%20x='221'%20y='5.0'%20width='2'%20height='22'%20rx='1'/%3E%3Crect%20x='225'%20y='1.5'%20width='2'%20height='29'%20rx='1'/%3E%3Crect%20x='229'%20y='5.5'%20width='2'%20height='21'%20rx='1'/%3E%3Crect%20x='233'%20y='9.0'%20width='2'%20height='14'%20rx='1'/%3E%3Crect%20x='237'%20y='10.5'%20width='2'%20height='11'%20rx='1'/%3E%3C/svg%3E") center / auto 100% repeat-x; pointer-events: none;
+}
+
+/* À propos : le trajet du Sénégal à Matane */
+.trajet { margin: 2.5rem 0 0; max-width: 34rem;
+}
+.trajet svg { display: block; width: 100%; height: auto; overflow: visible;
+}
+.trajet-grille line { stroke: var(--color-border); stroke-width: 1; stroke-dasharray: 2 4;
+}
+.trajet-ocean { font-size: 11px; font-style: italic; letter-spacing: 0.04em; fill: var(--color-text-subtle);
+}
+.trajet-ligne { fill: none; stroke: var(--color-accent); stroke-width: 2; stroke-dasharray: 6 5; stroke-linecap: round;
+}
+.trajet.is-visible .trajet-ligne { animation: trajet-defile 1.6s ease-out both;
+}
+@keyframes trajet-defile { from { stroke-dashoffset: 66; } to { stroke-dashoffset: 0; }
+}
+.trajet-fleche { fill: var(--color-accent);
+}
+.trajet-point { fill: var(--color-accent);
+}
+.trajet-point--ici { stroke: var(--color-bg); stroke-width: 3; paint-order: stroke;
+}
+.trajet-lieu { font-family: var(--font-titre); font-size: 17px; font-weight: 600; fill: var(--color-text);
+}
+.trajet-detail { font-size: 12.5px; fill: var(--color-text-muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  .trajet.is-visible .trajet-ligne { animation: none; }
+  .demo-clip { transition: none; }
+}
+
+/* ===== Accueil : la pellicule des projets choisis (décembre 2026) =====
+   Sans JavaScript, en mouvement réduit ou sur un écran trop bas : une bande qu'on fait glisser de côté.
+   Avec JavaScript (.is-defilante) : la section reste à l'écran pendant qu'on descend, et la bande défile de côté. */
+.pellicule { --pellicule-fond: #121214; --plan-l: clamp(16rem, min(34vw, (100vh - 22rem) * 1.6), 32rem); --plan-ecart: 1.5rem;
+}
+@media (max-width: 639px) {
+  .pellicule { --plan-l: min(78vw, 22rem); --plan-ecart: 1rem; }
+  .pellicule-compteur { display: none; }
+}
+.pellicule .section-head { width: 100%;
+}
+.pellicule-compteur { margin-left: auto; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; font-variant-numeric: tabular-nums; color: var(--color-text-muted);
+}
+.pellicule-cadre { margin-top: 2rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin;
+}
+/* La bande sombre et ses perforations ; ses marges mettent le premier plan au centre au départ, le dernier à la fin */
+.pellicule-bande { position: relative; display: flex; align-items: flex-start; gap: var(--plan-ecart); width: max-content; min-width: 100%; padding: 1.75rem calc((100% - var(--plan-l)) / 2); counter-reset: plan; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8'%3E%3Crect x='6' width='12' height='8' rx='2' fill='%23f6f4ef'/%3E%3C/svg%3E") left top 0.625rem / 1.5rem 0.5rem repeat-x, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8'%3E%3Crect x='6' width='12' height='8' rx='2' fill='%23f6f4ef'/%3E%3C/svg%3E") left bottom 0.625rem / 1.5rem 0.5rem repeat-x, var(--pellicule-fond);
+}
+.pellicule-plan { flex: none; width: var(--plan-l); scroll-snap-align: center; counter-increment: plan;
+}
+.pellicule .pellicule-plan .media-frame { aspect-ratio: 16 / 10; border-radius: 0.125rem; background: #2a2a2e;
+}
+/* Numéro du plan dans le coin de l'image, comme sur une pellicule ; lu par personne au lecteur d'écran */
+.pellicule .pellicule-plan .media-frame::after { content: counter(plan, decimal-leading-zero); content: counter(plan, decimal-leading-zero) / ""; position: absolute; left: 0.5rem; top: 0.5rem; z-index: 1; padding: 0.0625rem 0.375rem; border-radius: 0.125rem; background: rgba(18, 18, 20, 0.78); color: #f6f4ef; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.06em; font-variant-numeric: tabular-nums;
+}
+.pellicule .feature-card-meta { color: #b9b6ac;
+}
+.pellicule .feature-card-title { color: #f6f4ef;
+}
+.pellicule .feature-card-desc { color: #d8d5cb; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+}
+.pellicule .feature-card-link:hover .feature-card-title, .pellicule-fin:hover .feature-card-title { color: #ff8a5c;
+}
+.pellicule .feature-card-link:focus-visible, .pellicule-fin:focus-visible { outline-color: #ff8a5c; outline-offset: 6px; border-radius: 0.25rem;
+}
+.pellicule-fin { display: block;
+}
+.pellicule-fin .feature-card-info, .pellicule-fin .feature-card-meta, .pellicule-fin .feature-card-title { display: block;
+}
+.pellicule-fin .nav-arrow { width: 3.5rem; height: 3.5rem;
+}
+.pellicule-fin:hover .nav-arrow { transform: translateX(5px);
+}
+/* Version qui défile : la scène reste sous l'en-tête, la bande avance de côté, les plans loin du centre reculent */
+.pellicule.is-defilante { padding-block: 0;
+}
+.pellicule.is-defilante .pellicule-scene { position: sticky; top: var(--header-h); display: flex; flex-direction: column; justify-content: center; height: calc(100vh - var(--header-h)); height: calc(100svh - var(--header-h));
+}
+.pellicule.is-defilante .pellicule-cadre { overflow: hidden; overflow: clip; scroll-snap-type: none;
+}
+.pellicule.is-defilante .pellicule-bande { will-change: transform;
+}
+.pellicule.is-defilante .pellicule-plan { transform: scale(calc(1 - var(--recul, 0) * 0.24)); opacity: calc(1 - var(--recul, 0));
+}
+.pellicule.is-defilante .pellicule-plan .media-frame > img, .pellicule.is-defilante .card-slideshow { transition: transform 0.8s ease;
+}
+.pellicule.is-defilante .is-actif .media-frame > img, .pellicule.is-defilante .is-actif .card-slideshow { transform: scale(1.06); transition: transform 8s linear;
+}
+/* Aperçu muet du plan au centre : la vidéo recouvre l'image quand elle tourne, avec sa pastille et sa barre d'avancée */
+.pellicule-apercu { position: absolute; inset: 0; opacity: 0; transition: opacity 0.4s ease;
+}
+.pellicule-badge { position: absolute; right: 0.5rem; top: 0.5rem; z-index: 1; display: inline-flex; align-items: center; gap: 0.3125rem; padding: 0.0625rem 0.5rem; border-radius: 999px; background: rgba(18, 18, 20, 0.78); color: #fff; font-size: 0.6875rem; font-weight: 600; opacity: 0; transition: opacity 0.3s ease;
+}
+.pellicule-badge::before { content: ""; width: 0.375rem; height: 0.4375rem; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.pellicule-progres { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; height: 3px; background: #ff8a5c; transform: scaleX(0); transform-origin: left; opacity: 0;
+}
+.en-lecture .pellicule-apercu, .en-lecture .pellicule-badge, .en-lecture .pellicule-progres { opacity: 1;
+}
+
+/* ===== Le viseur (décembre 2026) : à la souris, un cadre de caméra remplace le curseur et se pose sur ce qu'on peut cliquer ===== */
+@media (hover: hover) and (pointer: fine) {
+  html.avec-viseur, html.avec-viseur * { cursor: none !important; }
+  html.avec-viseur :is(iframe, video[controls], input, textarea, select, [contenteditable="true"]) { cursor: auto !important; }
+}
+.viseur { position: fixed; left: 0; top: 0; z-index: 10001; pointer-events: none; --viseur: var(--color-accent); --viseur-texte: #fff; --viseur-prise: var(--color-text);
+}
+.viseur.sur-sombre { --viseur: #ff8a5c; --viseur-texte: #121214; --viseur-prise: #f6f4ef;
+}
+.viseur-cadre { position: absolute; left: 0; top: 0; width: 1.75rem; height: 1.75rem; opacity: 0; transition: opacity 0.2s ease;
+}
+.viseur.visible .viseur-cadre { opacity: 1;
+}
+.viseur-cadre i { position: absolute; width: 0.625rem; height: 0.625rem; border: 0 solid var(--viseur); transition: border-color 0.1s ease;
+}
+.viseur-cadre i:nth-child(1) { left: 0; top: 0; border-width: 2px 0 0 2px;
+}
+.viseur-cadre i:nth-child(2) { right: 0; top: 0; border-width: 2px 2px 0 0;
+}
+.viseur-cadre i:nth-child(3) { left: 0; bottom: 0; border-width: 0 0 2px 2px;
+}
+.viseur-cadre i:nth-child(4) { right: 0; bottom: 0; border-width: 0 2px 2px 0;
+}
+.viseur.prise .viseur-cadre i { border-color: var(--viseur-prise);
+}
+/* L'étiquette « mise au point » : au-dessus du cadre, en dessous près du haut de l'écran, alignée à droite près du bord */
+.viseur-cadre span { position: absolute; left: 0; bottom: 100%; margin-bottom: 0.3125rem; padding: 0.125rem 0.4375rem; border-radius: 0.1875rem; background: var(--viseur); color: var(--viseur-texte); font-size: 0.6875rem; font-weight: 500; line-height: 1.5; white-space: nowrap; opacity: 0; transition: opacity 0.15s ease;
+}
+.viseur.pose .viseur-cadre span { opacity: 1;
+}
+.viseur.dessous .viseur-cadre span { top: 100%; bottom: auto; margin: 0.3125rem 0 0;
+}
+.viseur.aligne-droite .viseur-cadre span { left: auto; right: 0;
+}
+.viseur-point { position: absolute; left: 0; top: 0; width: 0.375rem; height: 0.375rem; margin: -0.1875rem 0 0 -0.1875rem; border-radius: 50%; background: var(--viseur); opacity: 0; transition: opacity 0.15s ease;
+}
+.viseur.visible:not(.pose) .viseur-point { opacity: 1;
+}
+@media print {
+  .pellicule-apercu, .pellicule-badge, .pellicule-progres, .viseur { display: none; }
+}

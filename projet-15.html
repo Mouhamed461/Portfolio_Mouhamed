@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xool - Mouhamed Diouf</title>
+    <meta name="description" content="Xool, une application pour suivre de loin sa boutique ou son immeuble au Sénégal, avec des preuves en photo. Projet personnel de Mouhamed Diouf, en développement.">
+    <meta name="theme-color" content="#f6f4ef">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_CA">
+    <meta property="og:site_name" content="Mouhamed Diouf">
+    <meta property="og:title" content="Xool - Mouhamed Diouf">
+    <meta property="og:description" content="Xool, une application pour suivre de loin sa boutique ou son immeuble au Sénégal, avec des preuves en photo. Projet personnel de Mouhamed Diouf, en développement.">
+    <meta property="og:url" content="https://mouhamed461.github.io/Portfolio_Mouhamed/projet-15.html">
+    <meta property="og:image" content="https://mouhamed461.github.io/Portfolio_Mouhamed/assets/images/xool/xool-partage.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/x-icon" href="./assets/favicon.ico?v=4" sizes="any">
+    <link rel="icon" type="image/png" sizes="48x48" href="./assets/favicon-48.png?v=4">
+    <link rel="icon" type="image/png" sizes="192x192" href="./assets/favicon-192.png?v=4">
+    <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png?v=4">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="./css/styles.css" rel="stylesheet">
+</head>
+<body>
+    <a href="#contenu" class="skip-link">Aller au contenu</a>
+    <header class="site-header">
+        <div class="header-inner container">
+            <a href="./index.html" class="logo">Mouhamed Diouf</a>
+            <nav class="site-nav" id="primary-nav" aria-label="Navigation principale">
+                <ul class="nav-list">
+                    <li><a href="./index.html" class="nav-link">Accueil</a></li>
+                    <li><a href="./realisations.html" class="nav-link active" aria-current="page">Réalisations</a></li>
+                    <li><a href="./apropos.html" class="nav-link">À propos</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="./index.html#contact" class="header-cta"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#icon-email"></use></svg><span>Me contacter</span></a>
+                <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Ouvrir le menu">
+                    <span class="menu-toggle-bar"></span>
+                    <span class="menu-toggle-bar"></span>
+                    <span class="menu-toggle-bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="contenu" tabindex="-1">
+        <section class="page-header container">
+            <a href="./realisations.html" class="back-link" data-categories="ux-ui web"><span class="nav-arrow nav-arrow--left" aria-hidden="true"></span><span>Retour aux réalisations</span></a>
+            <h1 class="page-title">Xool</h1>
+            <dl class="project-infos">
+                <div><dt>Catégorie</dt><dd>Application mobile</dd></div>
+                <div><dt>Année</dt><dd>2026</dd></div>
+                <div><dt>Type</dt><dd>Projet personnel</dd></div>
+                <div><dt>État</dt><dd>En développement, données fictives</dd></div>
+                <div><dt>Rôle</dt><dd>Idée, conception et pilotage</dd></div>
+            </dl>
+
+            <div class="project-hero-media media-frame reveal">
+                <img src="./assets/images/xool/xool-boutique.jpg" alt="Trois écrans de Xool côté boutique, sur fond indigo : l'accueil du patron avec ses trois commerces, la fiche de la Quincaillerie Ndar avec 96 500 FCFA de ventes du jour, et la vérification du total Wave sur un grand clavier. Données fictives." width="1920" height="1080">
+            </div>
+
+            <div class="meta-grid reveal">
+                <div>
+                    <h2 class="meta-label">Contexte</h2>
+                    <p class="meta-value">Xool veut dire « regarder » en wolof. Beaucoup de Sénégalais ont une boutique ou un immeuble tenu par quelqu'un d'autre : ils vivent à l'étranger, dans une autre ville, ou ils ont trop de lieux pour passer partout. Xool leur montre chaque jour ce qui s'y passe, avec des preuves en photo plutôt que la seule parole du gérant.</p>
+                </div>
+                <div>
+                    <h2 class="meta-label">Mon rôle</h2>
+                    <p class="meta-value">J'ai eu l'idée et je pilote le projet du début à la fin. J'ai fait l'étude de marché, choisi chaque fonction et la direction visuelle, et j'essaie tout sur mon téléphone avant de le garder. Mes essais ont changé l'appli plus d'une fois : la fin d'un bail, par exemple, se décide maintenant à deux.</p>
+                </div>
+                <div>
+                    <h2 class="meta-label">Où en est le projet</h2>
+                    <p class="meta-value">L'appli tourne sur Android ; je l'ai installée sur mon téléphone le 22 novembre 2026. Tout marche avec des données fictives. Avant un vrai essai avec des commerçants, il reste la déclaration à la CDP, qui protège les données personnelles au Sénégal, et la relecture du bail par un juriste. Démo sur demande.</p>
+                </div>
+                <div>
+                    <h2 class="meta-label">Outils / techniques</h2>
+                    <ul class="tools-tags">
+                        <li>React Native (Expo)</li>
+                        <li>TypeScript</li>
+                        <li>Supabase</li>
+                        <li>Claude Code</li>
+                    </ul>
+                </div>
+                <div class="meta-ia">
+                    <h2 class="meta-label">L'IA dans ce projet</h2>
+                    <p class="meta-value">Le code est écrit avec Claude Code. Moi, je décide de ce que fait l'appli et je l'essaie ; ce qui ne va pas, je le fais corriger. Dans l'appli elle-même, une IA lit les baux papier qu'on téléverse, et une personne relit toujours la fiche avant que le bail soit scellé.</p>
+                </div>
+            </div>
+
+            <section class="process-section" aria-labelledby="boutique">
+                <h2 class="section-title" id="boutique">Côté boutique</h2>
+                <div class="process-etapes">
+                    <div>
+                        <h3>La journée en chiffres</h3>
+                        <p>Le soir, l'employé entre ses ventes, ses dépenses et les espèces comptées sur un grand clavier. Xool calcule l'écart de caisse et montre les entrées et sorties sur 1, 7 et 30 jours, commerce par commerce.</p>
+                    </div>
+                    <div>
+                        <h3>Des preuves qu'on peut croire</h3>
+                        <p>Les photos se prennent dans l'appli, jamais depuis la galerie, avec l'heure du serveur et la position. L'ouverture est refusée à plus de 50 m de la boutique. Le patron peut demander une photo surprise et comparer son total Wave ou Orange Money avec les ventes déclarées.</p>
+                    </div>
+                    <div>
+                        <h3>Pensé pour le terrain</h3>
+                        <p>L'appli marche sans réseau et envoie tout quand il revient. Elle parle français, anglais et wolof. Chaque état a une couleur, une icône et un mot, pour les employés qui lisent peu.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="process-section" aria-labelledby="immo">
+                <h2 class="section-title" id="immo">Côté immeuble</h2>
+                <div class="project-hero-media media-frame reveal">
+                    <img src="./assets/images/xool/xool-immo.jpg" alt="Pièces de l'espace Immo de Xool, sur fond pétrole : des reçus de loyer payés par Wave, Orange Money, espèces ou virement, l'en-tête de l'Immeuble Liberté 6 avec 3 loyers payés sur 4, et la note du bailleur, 4,3 sur 5. Données d'exemple." width="1920" height="1080" loading="lazy" decoding="async">
+                </div>
+                <div class="process-etapes">
+                    <div>
+                        <h3>Loyers et réparations</h3>
+                        <p>Chaque loyer est noté avec la photo du reçu, puis confirmé par le bailleur ou son équipe. Un loyer passe en retard cinq jours après l'échéance. Les dégâts se signalent en photo ; pour un danger, l'appli montre d'abord les numéros des secours.</p>
+                    </div>
+                    <div>
+                        <h3>Un bail scellé</h3>
+                        <p>Le bail se remplit en cinq étapes et s'écrit dans la forme des contrats sénégalais. Les deux parties signent au doigt, puis une empreinte le scelle : le PDF dit s'il a été modifié. Un bail papier peut aussi être téléversé, relu, puis scellé.</p>
+                    </div>
+                    <div>
+                        <h3>La confiance des deux côtés</h3>
+                        <p>La fin d'un bail se décide à deux. Les locataires notent leur bailleur, et la note ne s'affiche qu'à partir de trois avis. Les annonces servent aussi à trouver un logement et à demander une visite.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="process-section" aria-labelledby="parcours">
+                <h2 class="section-title" id="parcours">Le chemin parcouru</h2>
+                <ol class="parcours reveal">
+                    <li>
+                        <span class="parcours-date">20 jours</span>
+                        <p><strong>L'étude de marché.</strong> Huit secteurs explorés, puis les outils qui existent déjà au Sénégal et ailleurs. Mon choix : une appli pour le patron qui suit son commerce de loin.</p>
+                    </li>
+                    <li>
+                        <span class="parcours-date">10 jours</span>
+                        <p><strong>Les maquettes et la spec.</strong> La direction visuelle, le plan des écrans, puis Expo pour avoir Android, iPhone et le web avec le même code.</p>
+                    </li>
+                    <li>
+                        <span class="parcours-date">Après un mois</span>
+                        <p><strong>La version 0.</strong> Une vraie base de données : photos, pointage, envoi sans réseau, connexion du patron et de l'employé.</p>
+                    </li>
+                    <li>
+                        <span class="parcours-date">Quelques semaines après</span>
+                        <p><strong>Immo, les premières phases.</strong> Les immeubles rejoignent les boutiques, avec leur propre couleur : loyers, réparations, puis locataires et baux.</p>
+                    </li>
+                    <li>
+                        <time datetime="2026-11-22">22 nov.</time>
+                        <p><strong>L'appli sur mon téléphone.</strong> Je l'essaie comme un vrai patron et je note tout ce qui ne va pas.</p>
+                    </li>
+                    <li>
+                        <time datetime="2026-12-03">3 déc.</time>
+                        <p><strong>Les baux papier.</strong> On les téléverse, l'IA les lit, une personne relit, puis le bail est scellé.</p>
+                    </li>
+                    <li class="parcours-suite">
+                        <span class="parcours-date">Ensuite</span>
+                        <p><strong>La demande à la CDP.</strong> Puis un essai de sept jours avec deux ou trois commerces.</p>
+                    </li>
+                </ol>
+            </section>
+
+            <nav class="project-pagination" aria-label="Navigation entre projets">
+                <a href="./projet-14.html" class="pagination-link pagination-link--prev"><span class="nav-arrow nav-arrow--left" aria-hidden="true"></span><span>Projet précédent</span></a>
+                <a href="./projet-3.html" class="pagination-link pagination-link--next"><span>Projet suivant</span><span class="nav-arrow nav-arrow--right" aria-hidden="true"></span></a>
+            </nav>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner container">
+            <p>&copy; 2026 Mouhamed Diouf</p><a href="https://www.linkedin.com/in/mouhamed-diouf-multimedia/" class="footer-link" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#icon-linkedin"></use></svg> LinkedIn<span class="sr-only"> (nouvel onglet)</span></a>
+        </div>
+    </footer>
+
+    <script src="./js/main.js" defer></script>
+</body>
+</html>

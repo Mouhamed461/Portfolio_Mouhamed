@@ -208,6 +208,53 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // Timeline de la bande démo : la tête de lecture suit la vidéo, un extrait choisi y fait sauter la vidéo.
+  const demoTimeline = document.querySelector(".demo-timeline");
+  if (heroVideo && demoTimeline) {
+    const clips = Array.from(demoTimeline.querySelectorAll(".demo-clip"));
+    const demoLien = document.querySelector(".demo-lien");
+    const dureeDemo = 30;
+    let clipCourant = null;
+    let boucleDemo = 0;
+
+    const majDemo = () => {
+      const t = Math.min(heroVideo.currentTime || 0, dureeDemo);
+      demoTimeline.style.setProperty("--t", t.toFixed(3));
+      const clip = clips.find((c) => t >= Number(c.dataset.debut) && t < Number(c.dataset.debut) + Number(c.dataset.duree)) || clips[clips.length - 1];
+      if (clip && clip !== clipCourant) {
+        if (clipCourant) clipCourant.classList.remove("is-actif");
+        clip.classList.add("is-actif");
+        clipCourant = clip;
+        if (demoLien) {
+          demoLien.textContent = clip.dataset.titre;
+          demoLien.href = clip.dataset.lien;
+        }
+      }
+    };
+    const suivreDemo = () => {
+      majDemo();
+      boucleDemo = requestAnimationFrame(suivreDemo);
+    };
+
+    heroVideo.addEventListener("play", () => {
+      cancelAnimationFrame(boucleDemo);
+      suivreDemo();
+    });
+    heroVideo.addEventListener("pause", () => {
+      cancelAnimationFrame(boucleDemo);
+      majDemo();
+    });
+    heroVideo.addEventListener("seeked", majDemo);
+    clips.forEach((clip) => {
+      clip.addEventListener("click", () => {
+        heroVideo.currentTime = Number(clip.dataset.debut) + 0.05;
+        majDemo();
+      });
+    });
+    if (!heroVideo.paused) suivreDemo();
+    majDemo();
+  }
+
   const zoomableImages = document.querySelectorAll(
     ".browser-frame img, .ui-mosaic-screen img, .ui-screen img, .process-photo img, .coulisses-photo img"
   );
@@ -309,6 +356,374 @@ document.addEventListener("DOMContentLoaded", () => {
         const suivant = event.shiftKey ? i - 1 : i + 1;
         boutons[(suivant + boutons.length) % boutons.length].focus();
       }
+    });
+  }
+
+  // Vrai quand le focus vient du clavier, et pas d'un clic.
+  const focusClavier = (el) => {
+    try {
+      return el.matches(":focus-visible");
+    } catch (e) {
+      return true;
+    }
+  };
+
+  // Accueil : la pellicule des projets choisis. Pendant qu'on descend, la section reste à l'écran et la bande défile de côté.
+  // Le plan arrivé au centre s'allume ; pour une vidéo, il lance un aperçu muet tiré de la bande démo.
+  // Sans JavaScript, en mouvement réduit ou sur un écran trop bas, la bande se fait simplement glisser de côté.
+  const pellicule = document.querySelector(".pellicule");
+  if (pellicule) {
+    const scene = pellicule.querySelector(".pellicule-scene");
+    const cadre = pellicule.querySelector(".pellicule-cadre");
+    const bande = pellicule.querySelector(".pellicule-bande");
+    const plans = Array.from(bande.querySelectorAll(".pellicule-plan"));
+    const compteur = pellicule.querySelector(".pellicule-compteur");
+    const numero = pellicule.querySelector(".pellicule-numero");
+    const total = pellicule.querySelector(".pellicule-total");
+    const mouvementPermis = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    const economieDonnees = Boolean(navigator.connection && navigator.connection.saveData);
+    let depart = 0;
+    let course = 0;
+    let centres = [];
+    let actif = -1;
+    let enVue = false;
+    let image = 0;
+
+    if (total) total.textContent = String(plans.length).padStart(2, "0");
+
+    // Les aperçus sont ajoutés ici : sans JavaScript, la page n'a que les images.
+    plans.forEach((plan) => {
+      const ecran = plan.querySelector(".media-frame");
+      if (!plan.dataset.apercu || !ecran || economieDonnees) return;
+      const video = document.createElement("video");
+      video.className = "pellicule-apercu";
+      video.muted = true;
+      video.defaultMuted = true;
+      video.loop = true;
+      video.playsInline = true;
+      video.preload = "none";
+      video.setAttribute("aria-hidden", "true");
+      const badge = document.createElement("span");
+      badge.className = "pellicule-badge";
+      badge.setAttribute("aria-hidden", "true");
+      badge.textContent = "Aperçu muet";
+      const progres = document.createElement("span");
+      progres.className = "pellicule-progres";
+      progres.setAttribute("aria-hidden", "true");
+      ecran.append(video, badge, progres);
+      let suivi = 0;
+      const avancer = () => {
+        if (video.duration) progres.style.transform = `scaleX(${(video.currentTime / video.duration).toFixed(4)})`;
+        suivi = requestAnimationFrame(avancer);
+      };
+      video.addEventListener("playing", () => {
+        ecran.classList.add("en-lecture");
+        cancelAnimationFrame(suivi);
+        avancer();
+      });
+      video.addEventListener("pause", () => {
+        ecran.classList.remove("en-lecture");
+        cancelAnimationFrame(suivi);
+      });
+    });
+
+    const defilante = () => pellicule.classList.contains("is-defilante");
+    const lancer = (plan) => {
+      const video = plan.querySelector(".pellicule-apercu");
+      if (!video || !enVue || !defilante()) return;
+      if (!video.getAttribute("src")) video.src = plan.dataset.apercu;
+      const essai = video.play();
+      if (essai) essai.catch(() => {});
+    };
+    const arreter = (plan) => {
+      const video = plan.querySelector(".pellicule-apercu");
+      if (video && !video.paused) video.pause();
+    };
+    const choisir = (index) => {
+      if (index === actif) return;
+      if (actif >= 0) {
+        plans[actif].classList.remove("is-actif");
+        arreter(plans[actif]);
+      }
+      actif = index;
+      if (actif < 0) return;
+      plans[actif].classList.add("is-actif");
+      if (numero) numero.textContent = String(actif + 1).padStart(2, "0");
+      lancer(plans[actif]);
+    };
+
+    // Où la scène se fixe sous l'en-tête. Relu à chaque fois : le haut de page peut changer de hauteur après coup
+    // (polices chargées en retard, par exemple), et une valeur gardée de côté décalerait la bande.
+    const calculerDepart = () => {
+      const haut = pellicule.getBoundingClientRect().top + window.scrollY;
+      depart = haut + pellicule.clientTop - (parseFloat(getComputedStyle(scene).top) || 0);
+    };
+
+    // La bande suit le défilement au pixel près ; chaque plan recule (plus petit, plus pâle) en s'éloignant du centre.
+    const placer = () => {
+      image = 0;
+      if (!defilante()) return;
+      calculerDepart();
+      const largeur = cadre.clientWidth;
+      const x = Math.min(Math.max(window.scrollY - depart, 0), course);
+      bande.style.transform = `translate3d(${(-x).toFixed(1)}px, 0, 0)`;
+      const milieu = x + largeur / 2;
+      let proche = 0;
+      centres.forEach((centre, i) => {
+        const ecart = Math.abs(centre - milieu);
+        if (ecart < Math.abs(centres[proche] - milieu)) proche = i;
+        plans[i].style.setProperty("--recul", Math.min(ecart / largeur, 0.5).toFixed(3));
+      });
+      choisir(proche);
+    };
+
+    const aPlat = () => {
+      pellicule.classList.remove("is-defilante");
+      pellicule.style.height = "";
+      bande.style.transform = "";
+      plans.forEach((plan) => plan.style.removeProperty("--recul"));
+      if (compteur) compteur.hidden = true;
+      choisir(-1);
+    };
+
+    const mesurer = () => {
+      if (!mouvementPermis.matches) {
+        aPlat();
+        return;
+      }
+      pellicule.classList.add("is-defilante");
+      // Écran trop bas pour la bande entière : on la laisse glisser de côté plutôt que de couper les textes.
+      if (scene.scrollHeight > scene.clientHeight + 1) {
+        aPlat();
+        return;
+      }
+      // La section dure le temps que la bande défile : sa hauteur, c'est la scène plus la course de la bande.
+      course = Math.max(0, bande.offsetWidth - cadre.clientWidth);
+      pellicule.style.height = `${pellicule.clientTop + scene.offsetHeight + course}px`;
+      centres = plans.map((plan) => plan.offsetLeft + plan.offsetWidth / 2);
+      if (compteur) compteur.hidden = false;
+      placer();
+    };
+    const hauteurDuPlan = (i) => {
+      calculerDepart();
+      return depart + centres[i] - centres[0];
+    };
+
+    // Au clavier, le plan qui reçoit le focus vient au centre de l'écran.
+    bande.addEventListener("focusin", (event) => {
+      const plan = event.target.closest(".pellicule-plan");
+      if (!plan || !defilante() || !focusClavier(event.target)) return;
+      cadre.scrollLeft = 0;
+      const cible = hauteurDuPlan(plans.indexOf(plan));
+      requestAnimationFrame(() => window.scrollTo({ top: cible, behavior: "smooth" }));
+    });
+
+    // En revenant d'un projet par « Retour à l'accueil », on retrouve le plan qu'on avait ouvert.
+    plans.forEach((plan, i) => plan.addEventListener("click", () => setStore("pellicule-plan", String(i))));
+
+    // Les images de la bande se chargent un peu avant son arrivée, pour ne pas apparaître en retard pendant le défilement.
+    const precharger = new IntersectionObserver((entrees) => {
+      if (!entrees.some((entree) => entree.isIntersecting)) return;
+      bande.querySelectorAll("img[loading='lazy']").forEach((img) => {
+        img.loading = "eager";
+      });
+      precharger.disconnect();
+    }, { rootMargin: "800px 0px" });
+    precharger.observe(pellicule);
+
+    // L'aperçu ne tourne que si la section est à l'écran.
+    new IntersectionObserver((entrees) => {
+      enVue = entrees[entrees.length - 1].isIntersecting;
+      if (actif < 0) return;
+      if (enVue) lancer(plans[actif]);
+      else arreter(plans[actif]);
+    }).observe(pellicule);
+
+    window.addEventListener("scroll", () => {
+      if (!image && defilante()) image = requestAnimationFrame(placer);
+    }, { passive: true });
+    window.addEventListener("resize", () => requestAnimationFrame(mesurer));
+    if (mouvementPermis.addEventListener) mouvementPermis.addEventListener("change", mesurer);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(mesurer);
+    window.addEventListener("load", () => {
+      mesurer();
+      const memoire = Number(getStore("pellicule-plan"));
+      setStore("pellicule-plan", "");
+      if (window.location.hash !== "#projets" || !defilante() || !(memoire > 0 && memoire < plans.length)) return;
+      try {
+        window.scrollTo({ top: hauteurDuPlan(memoire), behavior: "instant" });
+      } catch (e) {
+        window.scrollTo(0, hauteurDuPlan(memoire));
+      }
+    });
+    mesurer();
+  }
+
+  // Le viseur : à la souris, le curseur devient le cadre d'une caméra. Il se pose autour de ce qu'on peut cliquer,
+  // avec son nom en étiquette, et marque chaque clic d'un petit déclic. Au clavier, il suit le focus. Rien au doigt.
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    const calme = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const viseur = document.createElement("div");
+    viseur.className = "viseur";
+    viseur.setAttribute("aria-hidden", "true");
+    viseur.innerHTML = '<div class="viseur-cadre"><i></i><i></i><i></i><i></i><span></span></div><b class="viseur-point"></b>';
+    document.body.appendChild(viseur);
+    document.documentElement.classList.add("avec-viseur");
+    const cadreViseur = viseur.querySelector(".viseur-cadre");
+    const etiquette = viseur.querySelector(".viseur-cadre span");
+    const point = viseur.querySelector(".viseur-point");
+    // Ce que le viseur cadre ; ce qui garde le curseur normal (vidéos avec leurs commandes, champs, YouTube) ;
+    // les fonds sombres, où il passe à l'orange clair.
+    const VISABLE = "a[href], button, [role='button'], summary, label";
+    const SANS_VISEUR = "iframe, video[controls], input, textarea, select, [contenteditable='true']";
+    const SOMBRE = ".hero-band, .pellicule-bande, .lightbox-overlay";
+    const F = { x: 0, y: 0, w: 28, h: 28 };
+    let mx = 0;
+    let my = 0;
+    let souris = false;
+    let clavier = false;
+    let cible = null;
+    let largeurEtiquette = 0;
+    let impact = 0;
+    let boucle = 0;
+    let dernier = 0;
+    let aRevoir = false;
+    let declic = 0;
+
+    // L'étiquette : le titre et le genre pour une carte de projet, sinon le texte du lien ou du bouton.
+    const nomDe = (el) => {
+      const carte = el.closest(".feature-card, .pellicule-fin");
+      const titre = carte && carte.querySelector(".feature-card-title");
+      if (titre) {
+        const meta = carte.matches(".feature-card") && carte.querySelector(".feature-card-meta");
+        const genre = meta ? meta.textContent.split("·")[0].trim() : "";
+        return titre.textContent.trim() + (genre ? " · " + genre : "");
+      }
+      if (el.matches("img[role='button']")) return "Agrandir";
+      const texte = (el.textContent || "").replace("(nouvel onglet)", "").replace(/\s+/g, " ").trim();
+      const nom = el.dataset.titre || (texte.length > 1 ? texte : "") || el.getAttribute("aria-label") || "";
+      return nom.length > 34 ? nom.slice(0, 33).trimEnd() + "…" : nom;
+    };
+    const viser = (el) => {
+      const nouvelle = el && el.closest && !el.closest(SANS_VISEUR) ? el.closest(VISABLE) : null;
+      if (nouvelle === cible) return;
+      cible = nouvelle;
+      viseur.classList.toggle("pose", Boolean(cible));
+      if (cible) {
+        etiquette.textContent = nomDe(cible);
+        largeurEtiquette = etiquette.offsetWidth;
+      }
+    };
+    const teinter = (el) => viseur.classList.toggle("sur-sombre", Boolean(el && el.closest && el.closest(SOMBRE)));
+    const but = () => {
+      if (cible && cible.isConnected) {
+        const r = cible.getBoundingClientRect();
+        if (r.width || r.height) return { x: r.left - 6, y: r.top - 6, w: r.width + 12, h: r.height + 12 };
+      }
+      return { x: mx - 14, y: my - 14, w: 28, h: 28 };
+    };
+
+    const pas = (t) => {
+      const dt = Math.min(4, Math.max(0.5, (t - dernier) / 16.7));
+      dernier = t;
+      // Après un défilement, la souris n'a pas bougé mais ce qu'il y a dessous a changé.
+      if (aRevoir) {
+        aRevoir = false;
+        if (souris && !clavier) {
+          const dessous = document.elementFromPoint(mx, my);
+          viser(dessous);
+          teinter(dessous);
+        }
+      }
+      const montre = souris || clavier;
+      let bouge = false;
+      if (montre) {
+        const g = but();
+        const k = calme.matches ? 1 : 1 - Math.pow(0.7, dt);
+        Object.keys(g).forEach((p) => {
+          const d = g[p] - F[p];
+          if (Math.abs(d) > 0.2) {
+            F[p] += d * k;
+            bouge = true;
+          } else {
+            F[p] = g[p];
+          }
+        });
+      }
+      impact = impact > 0.01 ? impact * Math.pow(0.8, dt) : 0;
+      const s = impact * 5;
+      cadreViseur.style.transform = `translate3d(${(F.x + s).toFixed(1)}px, ${(F.y + s).toFixed(1)}px, 0)`;
+      cadreViseur.style.width = `${Math.max(10, F.w - 2 * s).toFixed(1)}px`;
+      cadreViseur.style.height = `${Math.max(10, F.h - 2 * s).toFixed(1)}px`;
+      viseur.classList.toggle("visible", montre);
+      viseur.classList.toggle("dessous", F.y < 28);
+      viseur.classList.toggle("aligne-droite", F.x + largeurEtiquette > window.innerWidth - 8);
+      boucle = bouge || impact ? requestAnimationFrame(pas) : 0;
+    };
+    const demarrer = () => {
+      if (boucle) return;
+      dernier = performance.now();
+      boucle = requestAnimationFrame(pas);
+    };
+    const declencher = () => {
+      impact = 1;
+      viseur.classList.add("prise");
+      clearTimeout(declic);
+      declic = setTimeout(() => viseur.classList.remove("prise"), 160);
+      demarrer();
+    };
+
+    document.addEventListener("pointermove", (event) => {
+      if (event.pointerType !== "mouse") return;
+      mx = event.clientX;
+      my = event.clientY;
+      point.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+      const el = event.target;
+      const libre = !(el.closest && el.closest(SANS_VISEUR));
+      clavier = false;
+      viser(el);
+      teinter(el);
+      if (libre && !souris) Object.assign(F, but());
+      souris = libre;
+      demarrer();
+    }, { passive: true });
+    document.addEventListener("pointerout", (event) => {
+      // Sortie de la fenêtre, ou entrée dans une vidéo YouTube : on rend la main au curseur normal.
+      if (event.relatedTarget && event.relatedTarget.tagName !== "IFRAME") return;
+      souris = false;
+      demarrer();
+    });
+    document.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "mouse" && souris) declencher();
+    });
+    // Entrée ou Espace au clavier sur un lien ou un bouton : même déclic.
+    document.addEventListener("click", (event) => {
+      if (event.detail === 0 && clavier) declencher();
+    });
+    document.addEventListener("focusin", (event) => {
+      const el = event.target;
+      if (!el.closest || !el.closest(VISABLE) || !focusClavier(el)) return;
+      const etait = souris || clavier;
+      clavier = true;
+      viser(el);
+      teinter(el);
+      if (!etait) Object.assign(F, but());
+      demarrer();
+    });
+    document.addEventListener("focusout", () => {
+      clavier = false;
+      aRevoir = true;
+      demarrer();
+    });
+    window.addEventListener("scroll", () => {
+      aRevoir = true;
+      demarrer();
+    }, { passive: true });
+    window.addEventListener("resize", demarrer);
+    // Clic dans une vidéo YouTube ou passage à une autre fenêtre : le viseur s'efface.
+    window.addEventListener("blur", () => {
+      souris = false;
+      demarrer();
     });
   }
 });
